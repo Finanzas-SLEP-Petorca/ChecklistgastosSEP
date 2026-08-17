@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verificación de Rendición SEP 2026 · SLEP Petorca</title>
+<meta name="description" content="Panel de verificación de expedientes de gasto SEP 2026 del Servicio Local de Educación Pública de Petorca, basado en el Manual de Cuentas de la Superintendencia de Educación.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232c5f6f'/%3E%3Cpath d='M18 33l10 10 18-20' stroke='%23f5f2ea' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Saltar al contenido</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">SEP</div>
+      <div class="brand-text">
+        <span class="brand-title">Verificación Rendición SEP 2026</span>
+        <span class="brand-sub">SLEP Petorca · Subdirección de Administración y Finanzas</span>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="Secciones">
+      <button data-view="panel" aria-selected="true">Panel general</button>
+      <button data-view="fichas" aria-selected="false">Fichas por glosa</button>
+      <button data-view="expedientes" aria-selected="false">Mis expedientes</button>
+      <button data-view="normativa" aria-selected="false">Normativa</button>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar tema" title="Cambiar tema">
+      <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main-content">
+
+  <!-- ================= PANEL GENERAL ================= -->
+  <section class="view active" data-view="panel" aria-labelledby="panel-h1">
+    <div class="page-head">
+      <span class="eyebrow">Programación 2026</span>
+      <h1 id="panel-h1">Panel general de la rendición SEP</h1>
+      <p class="lede">Lista de verificación de expedientes de gasto con cargo a la Subvención Escolar Preferencial, construida sobre el Manual de Cuentas para la Rendición de Recursos Destinados a Educación 2026 de la Superintendencia de Educación.</p>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-tile">
+        <span class="stat-label">Total programado</span>
+        <span class="stat-value tabular" id="statTotal">—</span>
+        <span class="stat-note">Ley N.º 21.796, glosa 06</span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-label">Glosas de gasto</span>
+        <span class="stat-value tabular">14</span>
+        <span class="stat-note">Subtítulos 22 y 29</span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-label">Establecimientos</span>
+        <span class="stat-value tabular">68</span>
+        <span class="stat-note">La Ligua · Cabildo · Papudo · Petorca</span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-label">Expedientes en verificación</span>
+        <span class="stat-value tabular" id="statExpedientes">0</span>
+        <span class="stat-note" id="statExpedientesNote">Ninguno creado todavía</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="section-head">
+        <div>
+          <h2>Cómo usar este panel</h2>
+        </div>
+      </div>
+      <p class="prose soft">1. Revise la <strong>ficha de la glosa</strong> correspondiente en la pestaña «Fichas por glosa» para conocer su alcance, condición de pertinencia SEP y alertas de imputación. 2. Abra «Mis expedientes» y cree una ficha por cada gasto a verificar: el panel arma automáticamente el checklist con la cadena del gasto, los requisitos de pertinencia SEP y el respaldo específico de la cuenta elegida. 3. Marque cada documento a medida que ingresa al expediente; lo que quede sin marcar antes de cerrar la rendición es la brecha pendiente.</p>
+    </div>
+
+    <div class="panel">
+      <div class="section-head">
+        <h2>Tabla resumen de imputación</h2>
+        <span class="prose soft" style="font-size:0.82rem">Ordenada según la programación 2026</span>
+      </div>
+      <div class="table-wrap">
+        <table class="data" id="resumenTable">
+          <thead>
+            <tr>
+              <th>#</th><th>Glosa de la programación</th><th>ST</th><th>Cuenta de rendición</th>
+              <th style="text-align:right">Monto proyectado</th><th>% del total</th><th>Estado</th><th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+          <tfoot>
+            <tr><td colspan="4">Total programado</td><td class="num" id="resumenTotal"></td><td colspan="3"></td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="section-head">
+        <h2>Puntos críticos de control</h2>
+        <span class="prose soft" style="font-size:0.82rem">Ordenados por exposición económica</span>
+      </div>
+      <div class="crit-list" id="criticosList"></div>
+    </div>
+  </section>
+
+  <!-- ================= FICHAS ================= -->
+  <section class="view" data-view="fichas" aria-labelledby="fichas-h1">
+    <div class="page-head">
+      <span class="eyebrow">Manual de cuentas 2026</span>
+      <h1 id="fichas-h1">Fichas por glosa de gasto</h1>
+      <p class="lede">Alcance de la cuenta, condición de pertinencia SEP, respaldo documental específico y alertas de imputación para cada una de las 14 glosas programadas.</p>
+    </div>
+
+    <div class="panel" style="margin-bottom:1.25rem;">
+      <details>
+        <summary style="cursor:pointer;font-weight:600;font-size:0.92rem;">Listas comunes a todo expediente (cadena del gasto y pertinencia SEP)</summary>
+        <div style="margin-top:1rem;display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));">
+          <div>
+            <p class="subhead">Cadena del gasto — exigida en todo expediente</p>
+            <ul class="check-list reference" id="cadenaRef"></ul>
+          </div>
+          <div>
+            <p class="subhead">Requisitos de pertinencia SEP — copulativos, apartado 5.1</p>
+            <ul class="check-list reference" id="pertinenciaRef"></ul>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <div class="ficha-toolbar">
+      <input type="search" class="search-input" id="fichaSearch" placeholder="Buscar por glosa, cuenta o palabra clave…" aria-label="Buscar ficha">
+    </div>
+
+    <div class="ficha-list" id="fichaList"></div>
+  </section>
+
+  <!-- ================= EXPEDIENTES ================= -->
+  <section class="view" data-view="expedientes" aria-labelledby="exp-h1">
+    <div class="page-head">
+      <span class="eyebrow">Herramienta de verificación</span>
+      <h1 id="exp-h1">Mis expedientes</h1>
+      <p class="lede">Cree una ficha por cada gasto a rendir. El checklist se arma solo, combinando la cadena del gasto, la pertinencia SEP y el respaldo específico de la cuenta elegida. Se guarda en este navegador.</p>
+    </div>
+
+    <div class="expediente-actions" style="margin-bottom:1.25rem;">
+      <button class="btn primary" id="btnNewExpediente" type="button">+ Nuevo expediente</button>
+      <button class="btn small" id="btnExport" type="button">Exportar copia (JSON)</button>
+      <button class="btn small" id="btnImport" type="button">Importar copia</button>
+      <input type="file" id="importFile" accept="application/json" style="display:none;">
+    </div>
+
+    <div class="panel form-panel" id="expedienteForm">
+      <h2 id="formTitle">Nuevo expediente</h2>
+      <p class="panel-note">Complete la identificación y elija la glosa de gasto; el checklist se genera al guardar.</p>
+      <form id="fichaExpedienteForm">
+        <div class="field-grid">
+          <div class="field"><label for="f_establecimiento">Establecimiento (RBD)</label><input id="f_establecimiento" required placeholder="Ej. Escuela República de Chile (12345-6)"></div>
+          <div class="field"><label for="f_glosa">Glosa de gasto</label><select id="f_glosa" required></select></div>
+          <div class="field"><label for="f_orden">N.º Orden de Compra</label><input id="f_orden" placeholder="Ej. 3456-78-SE26"></div>
+          <div class="field"><label for="f_accion">Acción PME 2026</label><input id="f_accion" placeholder="Código de la acción"></div>
+          <div class="field"><label for="f_documento">N.º Documento tributario</label><input id="f_documento" placeholder="Ej. FACEL N.º 9021"></div>
+          <div class="field"><label for="f_proveedor">Proveedor</label><input id="f_proveedor" placeholder="Razón social"></div>
+          <div class="field"><label for="f_monto">Monto del gasto ($)</label><input id="f_monto" type="number" min="0" step="1" placeholder="0"></div>
+          <div class="field"><label for="f_verifica">Verifica</label><input id="f_verifica" placeholder="Nombre de quien revisa"></div>
+          <div class="field"><label for="f_fecha">Fecha</label><input id="f_fecha" type="date"></div>
+        </div>
+        <div class="expediente-actions" style="margin-top:1.1rem;">
+          <button class="btn primary" type="submit" id="btnSaveExpediente">Guardar expediente</button>
+          <button class="btn" type="button" id="btnCancelForm">Cancelar</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="expedienteListWrap">
+      <div class="expediente-grid" id="expedienteGrid"></div>
+      <div class="empty-state" id="expedienteEmpty" style="display:none;">
+        <h3>Todavía no hay expedientes</h3>
+        <p>Cree el primero con «+ Nuevo expediente» para empezar a verificar un gasto.</p>
+      </div>
+    </div>
+
+    <div class="panel" id="expedienteDetail" style="display:none;"></div>
+  </section>
+
+  <!-- ================= NORMATIVA ================= -->
+  <section class="view" data-view="normativa" aria-labelledby="norm-h1">
+    <div class="page-head">
+      <span class="eyebrow">Referencia</span>
+      <h1 id="norm-h1">Documentos y normativa</h1>
+      <p class="lede">Nomenclatura de documentos tributarios habilitados, dictámenes de la Superintendencia de Educación aplicables y marco normativo general de la rendición.</p>
+    </div>
+
+    <div class="panel">
+      <h2>Documentos tributarios: nomenclatura</h2>
+      <p class="panel-note">Un documento no listado para la cuenta no es aceptado por la plataforma de rendición, aun cuando respalde correctamente el gasto.</p>
+      <div class="doc-glossary" id="docGlossary"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Dictámenes de la Superintendencia aplicables</h2>
+      <div class="table-wrap">
+        <table class="data" id="dictamenesTable">
+          <thead><tr><th>Dictamen</th><th>Materia</th><th>Fichas</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Marco normativo</h2>
+      <ol class="normativo-list" id="normativoList"></ol>
+    </div>
+
+    <p class="prose soft" style="font-size:0.8rem;max-width:70ch;">Documento de trabajo interno de la Subdirección de Administración y Finanzas del Servicio Local de Educación Pública de Petorca. No reemplaza el Manual de Cuentas ni los dictámenes de la Superintendencia de Educación, que son la fuente normativa aplicable.</p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  Verificación de Rendición SEP 2026 · SLEP Petorca — herramienta interna, no reemplaza el Manual de Cuentas de la Superintendencia de Educación.
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
