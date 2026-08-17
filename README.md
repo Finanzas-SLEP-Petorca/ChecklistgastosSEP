@@ -1,37 +1,34 @@
 # Verificación de Rendición SEP 2026 · SLEP Petorca
 
-Panel web para verificar expedientes de gasto con cargo a la Subvención Escolar
-Preferencial, construido sobre el **Manual de Cuentas para la Rendición de
-Recursos Destinados a Educación 2026** de la Superintendencia de Educación y la
-programación 2026 del SLEP Petorca ($858.145.674 en 14 glosas sobre 68
-establecimientos).
+Formulario de verificación de expedientes de gasto con cargo a la Subvención
+Escolar Preferencial, construido sobre el **Manual de Cuentas para la
+Rendición de Recursos Destinados a Educación 2026** de la Superintendencia de
+Educación y la programación 2026 del SLEP Petorca ($858.145.674 en 14 glosas
+sobre 68 establecimientos).
 
-Sitio estático (HTML/CSS/JS sin dependencias de build), pensado para publicarse
-con GitHub Pages.
+Página única (`index.html`, sin dependencias externas), pensada para
+publicarse con GitHub Pages.
 
 ## Qué incluye
 
-- **Panel general**: totales de la programación, tabla resumen de imputación
-  por glosa y puntos críticos de control.
-- **Fichas por glosa**: alcance de cada cuenta, condición de pertinencia SEP,
-  respaldo documental específico y alertas/restricciones, para las 14 fichas.
-- **Mis expedientes**: herramienta para crear una ficha de expediente por cada
-  gasto, generar automáticamente su checklist (cadena del gasto + pertinencia
-  SEP + respaldo específico de la cuenta elegida) y marcar el avance. Se
-  guarda en el navegador (`localStorage`); incluye exportar/importar copia en
-  JSON e impresión del expediente.
-- **Normativa**: nomenclatura de documentos tributarios habilitados,
-  dictámenes de la Superintendencia aplicables y marco normativo.
+Un expediente a la vez:
 
-## Estructura
+- **Identificación del expediente**: establecimiento (RBD), N.º de Orden de
+  Compra, acción PME 2026, documento tributario, proveedor y monto.
+- **Glosa de gasto e imputación**: al elegir la glosa de la programación 2026
+  se cargan automáticamente la cuenta de rendición, cuentas complementarias,
+  libro de rendición, monto programado, documentos tributarios habilitados,
+  condición de pertinencia SEP y ejemplos de imputación, cuando corresponde.
+- **Checklist en tres bloques**: cadena del gasto (común a toda glosa),
+  requisitos de pertinencia SEP (apartado 5.1 del Manual) y respaldo
+  específico de la cuenta elegida, cada ítem marcable como Verificado / No
+  aplica, con observación libre y barra de avance.
+- **Alertas y restricciones** propias de la glosa seleccionada.
+- **Identificación de quien verifica** y generación de un certificado de una
+  página lista para imprimir o guardar como PDF, además de descarga del
+  registro completo en CSV.
 
-```
-index.html            estructura y las cuatro vistas del panel
-assets/data.js         contenido transcrito del Manual de Cuentas 2026
-assets/app.js           lógica de la aplicación (sin dependencias externas)
-assets/styles.css       sistema de diseño (tema claro/oscuro)
-.github/workflows/deploy-pages.yml   publica el sitio en GitHub Pages
-```
+El avance se guarda automáticamente en el navegador de quien lo usa.
 
 ## Publicar en GitHub Pages
 
@@ -49,9 +46,9 @@ También puede ejecutarse manualmente desde la pestaña **Actions** con
 
 ## Notas
 
-- Este panel es una herramienta interna de apoyo; no reemplaza el Manual de
-  Cuentas ni los dictámenes de la Superintendencia de Educación, que son la
-  fuente normativa aplicable.
-- Los expedientes se guardan solo en el navegador de cada usuario. Use
-  "Exportar copia (JSON)" para respaldar o trasladar la información a otro
-  equipo.
+- Esta herramienta es de apoyo interno; no reemplaza el Manual de Cuentas ni
+  los dictámenes de la Superintendencia de Educación, que son la fuente
+  normativa aplicable.
+- Los datos del expediente en curso se guardan solo en el navegador de quien
+  lo usa. Use "Descargar registro (CSV)" o "Generar PDF" para conservar cada
+  expediente verificado.
